@@ -8,14 +8,19 @@
 <title>Твой дизайнер — от листовки до сайта</title>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfdfc;--tint:#e8f4ee;--card:#fff;--ink:#0f2e29;--mute:#4d6761;--line:#d5e7de;--brand:#14806a;--brandt:#0d6b58;--cta:#ffb83d;--cta-h:#ffc762}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1716;--tint:#132120;--card:#172625;--ink:#edf3f1;--mute:#9fb1ae;--line:#263836;--brandt:#6fe3b8}}
-:root[data-theme="dark"]{--bg:#0f1716;--tint:#132120;--card:#172625;--ink:#edf3f1;--mute:#9fb1ae;--line:#263836;--brandt:#6fe3b8}
+:root{--bg:#f5faf7;--tint:#e0efe6;--card:#fcfefd;--ink:#0b2f28;--head:#0a3d36;--mute:#45655b;--line:#c9e0d4;--brand:#14806a;--brandt:#0d6b58;--cta:#ffb83d;--cta-h:#ffc762}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1716;--tint:#132120;--card:#172625;--ink:#edf3f1;--mute:#9fb1ae;--line:#263836;--brandt:#6fe3b8;--head:#e9f6f0}}
+:root[data-theme="dark"]{--bg:#0f1716;--tint:#132120;--card:#172625;--ink:#edf3f1;--mute:#9fb1ae;--line:#263836;--brandt:#6fe3b8;--head:#e9f6f0}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h2,h3{color:var(--head)}.band h2{color:#fff}
 h1,h2,h3{font-family:Onest,"Golos Text",system-ui,sans-serif;font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.15}
 a{color:inherit}
+::selection{background:#bfe6d3;color:#0a3d36}
+h1,h2,h3,.sub,.lead,.band p{text-wrap:balance}
+p,li,summary,.why span{text-wrap:pretty}
+.why span,.steps p,.card p{text-wrap:balance}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 section{padding:84px 0}
 h2{font-size:clamp(28px,3.6vw,42px)}
@@ -42,7 +47,7 @@ nav a{text-decoration:none;font-size:15px;color:var(--mute)}nav a:hover{color:va
 .ticks{list-style:none;padding:0;margin:48px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font-size:15.5px;color:rgba(255,255,255,.88)}
 .ticks li::before{content:"✓";color:var(--cta);font-weight:700;margin-right:8px}
 
-.quick,.big{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:14px;box-shadow:0 18px 50px rgba(14,60,70,.12)}
+.quick,.big{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:14px;box-shadow:0 18px 50px rgba(6,48,40,.12)}
 .quick h3{font-size:24px}.quick>p{margin:0;color:var(--mute);font-size:15px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--mute)}
 input,select,textarea{font:400 17px "Golos Text",sans-serif;padding:14px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
@@ -56,7 +61,7 @@ form.sent>:not(.ok){display:none}form.sent .ok{display:block}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s,box-shadow .2s}
-.card:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 14px 34px rgba(14,60,70,.1)}
+.card:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 14px 34px rgba(6,48,40,.1)}
 .card h3{font-size:21px}.card p{margin:0;color:var(--mute);font-size:15.5px;flex:1}
 .card .pr{font:700 26px Onest,sans-serif;margin-top:6px;color:var(--brandt)}.card .pr small{font:400 14px "Golos Text",sans-serif;color:var(--mute);margin-left:6px}
 .card .btn{margin-top:8px;padding:12px 18px;font-size:15px}
@@ -64,7 +69,7 @@ form.sent>:not(.ok){display:none}form.sent .ok{display:block}
 .tint{background:var(--tint)}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .why div{border-top:4px solid var(--brand);padding-top:16px}.why div:nth-child(2){border-color:#ffb83d}.why div:nth-child(3){border-color:#5fbf9d}.why div:nth-child(4){border-color:color-mix(in srgb,var(--brand) 55%,#000)}
-.why b{display:block;font:600 19px Onest,sans-serif;margin-bottom:6px}.why span{color:var(--mute);font-size:15.5px}
+.why b{color:var(--head);display:block;font:600 19px Onest,sans-serif;margin-bottom:6px}.why span{color:var(--mute);font-size:15.5px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font:600 17px Onest,sans-serif;margin-bottom:16px}
@@ -75,7 +80,7 @@ form.sent>:not(.ok){display:none}form.sent .ok{display:block}
 .band h2{font-size:clamp(26px,3.2vw,36px);max-width:22ch}.band p{margin:10px 0 0;opacity:.9;max-width:48ch}
 
 .faq details{border-top:1px solid var(--line);padding:20px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font:600 19px Onest,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary{color:var(--head);cursor:pointer;font:600 19px Onest,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:20px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--brandt)}
 .faq details[open] summary::after{content:"−"}
@@ -128,77 +133,77 @@ footer.main a{color:inherit;text-underline-offset:3px}footer.main a:hover{color:
 <header><div class="wrap bar">
  <a class="logo" href="#top">Твой <span>дизайнер</span></a>
  <nav aria-label="Разделы"><a href="#services">Услуги и цены</a><a href="#how">Как работаем</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
- <a class="tel" href="tel:+79833162526">8 983 316-25-26</a>
+ <a class="tel" href="tel:+79833162526">8 983 316-25-26</a>
 </div></header>
 
 <main id="top">
 <div class="hero"><canvas class="bg" aria-hidden="true"></canvas><div class="wrap">
  <h1>Дизайн нужен вчера? Позвоните сегодня</h1>
- <p class="lead">Посчитаем бесплатно, назовём реальные сроки и сразу запишем их в договор.</p>
- <div class="cta" data-call><a class="btn btn-cta btn-big" href="tel:+79833162526">Позвонить: 8 983 316-25-26</a><a class="btn btn-ghost btn-big" href="https://wa.me/79833162526" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-ghost btn-big" href="https://t.me/+79833162526" target="_blank" rel="noopener">Telegram</a></div>
+ <p class="lead">Посчитаем бесплатно, назовём реальные сроки и сразу запишем их в договор.</p>
+ <div class="cta" data-call><a class="btn btn-cta btn-big" href="tel:+79833162526">Позвонить: 8 983 316-25-26</a><a class="btn btn-ghost btn-big" href="https://wa.me/79833162526" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-ghost btn-big" href="https://t.me/+79833162526" target="_blank" rel="noopener">Telegram</a></div>
  <ul class="ticks"><li>Бесплатный расчёт</li><li>Реальные сроки</li><li>Честные цены</li></ul>
 </div></div>
 
 <section id="services"><div class="wrap">
- <h2>Что делаем и сколько стоит</h2>
- <p class="sub">Цены — «от». Точную сумму назовём в день обращения, когда поймём задачу.</p>
+ <h2>Что делаем и сколько стоит</h2>
+ <p class="sub">Цены — «от». Точную сумму назовём в день обращения, когда поймём задачу.</p>
  <div class="cards">
-  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><h3>Листовки и полиграфия</h3><p>Визитки, буклеты, меню, каталоги, упаковка. Макет отдаём сразу готовым к печати.</p><div class="pr">от 2 500 ₽<small>1–3 дня</small></div></div>
-  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Логотип и фирменный стиль</h3><p>Знак, цвета, шрифты и бренд-бук — чтобы вас узнавали везде.</p><div class="pr">от 9 500 ₽<small>3–10 дней</small></div></div>
-  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9a4 4 0 010 6"/></svg></div><h3>Реклама и баннеры</h3><p>Креативы для Яндекс Директа и соцсетей, оформление сообществ и карточек на маркетплейсах.</p><div class="pr">от 1 800 ₽<small>1–2 дня</small></div></div>
-  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><h3>Видеоролики</h3><p>Рекламные ролики, анимированный логотип, монтаж для соцсетей.</p><div class="pr">от 18 000 ₽<small>5–10 дней</small></div></div>
-  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6"/></svg></div><h3>Сайт-лендинг</h3><p>Одна страница — одна услуга. Дизайн, тексты, форма заявок и аналитика.</p><div class="pr">от 30 000 ₽<small>7–10 дней</small></div></div>
-  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg></div><h3>Сайт компании и магазин</h3><p>Сайт на несколько страниц или интернет-магазин под ключ: оплата, CRM, SEO и дальнейшая поддержка.</p><div class="pr">от 52 000 ₽<small>2–5 недель</small></div></div>
+  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><h3>Листовки и полиграфия</h3><p>Визитки, буклеты, меню, каталоги, упаковка. Макет отдаём сразу готовым к печати.</p><div class="pr">от 2 500 ₽<small>1⁠–⁠3 дня</small></div></div>
+  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Логотип и фирменный стиль</h3><p>Знак, цвета, шрифты и бренд-бук — чтобы вас узнавали везде.</p><div class="pr">от 9 500 ₽<small>3⁠–⁠10 дней</small></div></div>
+  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9a4 4 0 010 6"/></svg></div><h3>Реклама и баннеры</h3><p>Креативы для Яндекс Директа и соцсетей, оформление сообществ и карточек на маркетплейсах.</p><div class="pr">от 1 800 ₽<small>1⁠–⁠2 дня</small></div></div>
+  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><h3>Видеоролики</h3><p>Рекламные ролики, анимированный логотип, монтаж для соцсетей.</p><div class="pr">от 18 000 ₽<small>5⁠–⁠10 дней</small></div></div>
+  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6"/></svg></div><h3>Сайт-лендинг</h3><p>Одна страница — одна услуга. Дизайн, тексты, форма заявок и аналитика.</p><div class="pr">от 30 000 ₽<small>7⁠–⁠10 дней</small></div></div>
+  <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg></div><h3>Сайт компании и магазин</h3><p>Сайт на несколько страниц или интернет-магазин под ключ: оплата, CRM, SEO и дальнейшая поддержка.</p><div class="pr">от 52 000 ₽<small>2⁠–⁠5 недель</small></div></div>
  </div>
 </div></section>
 
 <section class="tint"><div class="wrap">
- <h2>Чем с нами удобно работать</h2>
- <p class="sub">Не придётся искать пятерых подрядчиков и следить, чтобы всё выглядело одинаково.</p>
+ <h2>Чем с нами удобно работать</h2>
+ <p class="sub">Не придётся искать пятерых подрядчиков и следить, чтобы всё выглядело одинаково.</p>
  <div class="why">
-  <div><b>Одна команда на всё</b><span>От визитки до сайта — в одном стиле. Договариваетесь один раз.</span></div>
-  <div><b>Цена известна заранее</b><span>Сумму и сроки фиксируем в договоре до начала работы.</span></div>
-  <div><b>Три правки включены</b><span>Правим по вашим замечаниям: три круга правок уже в цене.</span></div>
-  <div><b>Исходники ваши</b><span>Отдаём все файлы, так что после сдачи вы ни от кого не зависите.</span></div>
+  <div><b>Одна команда на всё</b><span>Всё в одном стиле — от визитки до сайта. Договор один.</span></div>
+  <div><b>Цена известна заранее</b><span>Сумму и сроки фиксируем в договоре до начала работы.</span></div>
+  <div><b>Три правки включены</b><span>Правим по вашим замечаниям: три круга правок уже в цене.</span></div>
+  <div><b>Исходники ваши</b><span>Отдаём все файлы, так что после сдачи вы ни от кого не зависите.</span></div>
  </div>
 </div></section>
 
 <section id="how"><div class="wrap">
- <h2>Как это работает</h2>
- <p class="sub">Три шага и никакой лишней бюрократии.</p>
+ <h2>Как это работает</h2>
+ <p class="sub">Три шага и никакой лишней бюрократии.</p>
  <ol class="steps">
-  <li><h3>Звоните</h3><p>Расскажите о задаче в двух словах. Готовить ничего не нужно.</p></li>
-  <li><h3>Называем цену и срок</h3><p>В день звонка скажем стоимость, обсудим детали и подпишем договор.</p></li>
-  <li><h3>Получаете готовый дизайн</h3><p>Первый вариант покажем за 2–3 дня, доработаем по вашим правкам и передадим файлы.</p></li>
+  <li><h3>Звоните</h3><p>Расскажите о задаче в двух словах. Готовить ничего не нужно.</p></li>
+  <li><h3>Называем цену и срок</h3><p>В день звонка скажем стоимость, обсудим детали и подпишем договор.</p></li>
+  <li><h3>Получаете готовый дизайн</h3><p>Первый вариант покажем за 2⁠–⁠3 дня, доработаем по вашим правкам и передадим файлы.</p></li>
  </ol>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="band">
- <div><h2>Не знаете, что именно нужно?</h2><p>Позвоните и расскажите о своём деле: подскажем, с чего начать, и бесплатно прикинем стоимость.</p></div>
+ <div><h2>Не знаете, что именно нужно?</h2><p>Позвоните и расскажите о своём деле: подскажем, с чего начать, и бесплатно прикинем стоимость.</p></div>
  <a class="btn btn-cta" data-call href="tel:+79833162526">Позвонить</a>
 </div></div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
  <h2>Частые вопросы</h2>
  <div class="faq" style="margin-top:36px">
-  <details><summary>Сколько это стоит?</summary><p>Зависит от задачи. Ориентиры — в списке выше, а точную сумму назовём в день обращения и закрепим в договоре.</p></details>
-  <details><summary>Как быстро вы работаете?</summary><p>Листовка или баннер — 1–3 дня, логотип — 3–5, лендинг — 7–10. Сроки тоже записываем в договор.</p></details>
-  <details><summary>Что нужно от меня?</summary><p>Рассказать о бизнесе и задаче и прислать то, что есть: логотип, фото, тексты. Остальное сделаем сами.</p></details>
-  <details><summary>Сколько правок входит?</summary><p>Три круга правок входят в цену. Понадобится больше — заранее скажем, сколько это стоит.</p></details>
-  <details><summary>Вы передаёте исходники?</summary><p>Да. После оплаты все файлы остаются у вас.</p></details>
-  <details><summary>Можно посмотреть примеры работ?</summary><p>Конечно. Позвоните — покажем работы из вашей сферы.</p></details>
+  <details><summary>Сколько это стоит?</summary><p>Зависит от задачи. Ориентиры — в списке выше, а точную сумму назовём в день обращения и закрепим в договоре.</p></details>
+  <details><summary>Как быстро вы работаете?</summary><p>Листовка или баннер — 1⁠–⁠3 дня, логотип — 3⁠–⁠5, лендинг — 7⁠–⁠10. Сроки тоже записываем в договор.</p></details>
+  <details><summary>Что нужно от меня?</summary><p>Рассказать о бизнесе и задаче и прислать то, что есть: логотип, фото, тексты. Остальное сделаем сами.</p></details>
+  <details><summary>Сколько правок входит?</summary><p>Три круга правок входят в цену. Понадобится больше — заранее скажем, сколько это стоит.</p></details>
+  <details><summary>Вы передаёте исходники?</summary><p>Да. После оплаты все файлы остаются у вас.</p></details>
+  <details><summary>Можно посмотреть примеры работ?</summary><p>Конечно. Позвоните — покажем работы из вашей сферы.</p></details>
  </div>
 </div></section>
 
 <section id="contact" class="tint"><div class="wrap" style="text-align:center">
- <h2>Позвоните — обсудим вашу задачу</h2>
- <p class="sub" style="margin:14px auto 28px">Расскажите, что нужно, в двух словах. Стоимость и сроки посчитаем бесплатно. Неудобно говорить — просто напишите.</p>
- <a class="phone-big" data-call href="tel:+79833162526">8 983 316-25-26</a>
+ <h2>Позвоните — обсудим вашу задачу</h2>
+ <p class="sub" style="margin:14px auto 28px">Расскажите, что нужно, в двух словах. Стоимость и сроки посчитаем бесплатно. Неудобно говорить — просто напишите.</p>
+ <a class="phone-big" data-call href="tel:+79833162526">8 983 316-25-26</a>
  <div class="msgs"><a class="btn btn-ghost" href="https://wa.me/79833162526" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn btn-ghost" href="https://t.me/+79833162526" target="_blank" rel="noopener">Написать в Telegram</a></div>
 </div></section>
 </main>
 
-<footer class="main"><div class="wrap"><span>© 2026 Твой дизайнер · От листовки до сайта</span><span><a href="tel:+79833162526">8 983 316-25-26</a> · <a href="https://wa.me/79833162526" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79833162526" target="_blank" rel="noopener">Telegram</a></span></div></footer>
+<footer class="main"><div class="wrap"><span>© 2026 Твой дизайнер · От листовки до сайта</span><span><a href="tel:+79833162526">8 983 316-25-26</a> · <a href="https://wa.me/79833162526" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79833162526" target="_blank" rel="noopener">Telegram</a></span></div></footer>
 <div class="mob"><a class="btn btn-cta" href="tel:+79833162526">Позвонить</a><a class="btn btn-ghost" href="https://wa.me/79833162526" target="_blank" rel="noopener">Написать</a></div>
 
 <script>
